@@ -79,7 +79,7 @@
 
 ### Phase 5: Configuring the Firewall (NSG)
 
-Added two inbound security rules to `vm-db-01`'s NSG:
+Added two inbound security rules to `vm-db-01`'s NSG, then deleted the `SSH` rule (priority `300`) that Azure created with the VM. Rule `100` already lets the Web Subnet reach the Database Server, so the extra SSH rule was not needed.
 
 **Rule 1: Allow-Web-Subnet**
 
@@ -112,8 +112,10 @@ Added two inbound security rules to `vm-db-01`'s NSG:
 
 - Azure checks rules from the lowest priority number to the highest, and the first match wins.
 - Traffic from the Web Subnet matches rule `100` and is allowed.
-- Traffic from the internet matches rule `110` and is blocked. This also blocks internet traffic before it reaches the `SSH` rule (priority `300`) that Azure created with the VM.
+- Traffic from the internet matches rule `110` and is blocked.
 - Internet traffic already can't reach the VM because it has no public IP. `Deny-Internet` adds a second layer of protection in case a public IP is ever added by mistake.
+
+**Final inbound access to `vm-db-01`:** Web Subnet only, on all ports. The internet is blocked.
 
 ### Clean Up
 
