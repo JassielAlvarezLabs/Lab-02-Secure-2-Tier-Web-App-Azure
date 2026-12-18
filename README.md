@@ -8,7 +8,7 @@
   - A **private** subnet for a **Database Server**
 - Deployed the Database Server with **no public IP**, so it can't be reached from the internet.
 - Connected to the Web Server over **SSH (Secure Shell)** and "jumped" from it to test the Database Server.
-- Configured a **Network Security Group (NSG)** rule so the Database Server accepts traffic from the Web Subnet.
+- Configured **Network Security Group (NSG)** rules so the Database Server accepts traffic from the Web Subnet and blocks traffic from the internet.
 
 ---
 
@@ -79,7 +79,9 @@
 
 ### Phase 5: Configuring the Firewall (NSG)
 
-Added an inbound security rule to `vm-db-01`'s NSG:
+Added two inbound security rules to `vm-db-01`'s NSG:
+
+**Rule 1: Allow-Web-Subnet**
 
 | Setting | Value |
 |---|---|
@@ -93,11 +95,30 @@ Added an inbound security rule to `vm-db-01`'s NSG:
 | Priority | `100` |
 | Name | `Allow-Web-Subnet` |
 
-Internet traffic was already blocked because the VM has no public IP. This rule explicitly allows the internal traffic from the Web Subnet.
+**Rule 2: Deny-Internet**
+
+| Setting | Value |
+|---|---|
+| Source | Service Tag: `Internet` |
+| Source port ranges | `*` |
+| Destination | Any |
+| Destination port ranges | `*` |
+| Protocol | Any |
+| Action | Deny |
+| Priority | `110` |
+| Name | `Deny-Internet` |
+
+**How the rules work together:**
+
+- Azure checks rules from the lowest priority number to the highest, and the first match wins.
+- Traffic from the Web Subnet matches rule `100` and is allowed.
+- Traffic from the internet matches rule `110` and is blocked. This also blocks internet traffic before it reaches the `SSH` rule (priority `300`) that Azure created with the VM.
+- Internet traffic already can't reach the VM because it has no public IP. `Deny-Internet` adds a second layer of protection in case a public IP is ever added by mistake.
 
 ### Clean Up
 
-Deleted the resource group `rg-lab02-jassiel`.
+- Stopped both VMs in the portal until they showed **Stopped (deallocated)**, which stops the compute charges.
+- When the lab is finished, delete the resource group `rg-lab02-jassiel` to remove everything.
 
 ---
 
