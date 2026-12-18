@@ -117,7 +117,8 @@ icacls key-lab02.pem /remove "BUILTIN\Users" "Authenticated Users"
 1. Removed the inherited permissions.
 2. Gave only my account read and write access.
 3. Checked the permissions.
-
+4. Removed leftover groups
+   
 After this, SSH connected.
 
 **Ping fails:** check that `vm-db-01` is in `snet-db` and both VMs are in `vnet-lab02`.
