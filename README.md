@@ -14,23 +14,7 @@
 
 ## Architecture Diagram
 
-```mermaid
-flowchart TB
-    Internet(("Internet"))
-
-    subgraph VNET["vnet-lab02  |  10.0.0.0/16"]
-        direction TB
-        subgraph WEB["snet-web  |  10.0.1.0/24  |  Public Subnet"]
-            VMWEB["vm-web-01<br/>Public IP: Yes"]
-        end
-        subgraph DB["snet-db  |  10.0.2.0/24  |  Private Subnet"]
-            VMDB["vm-db-01<br/>Public IP: None<br/>Private IP: 10.0.2.4"]
-        end
-    end
-
-    Internet -- "HTTP 80 / SSH 22" --> VMWEB
-    VMWEB -- "Allowed by NSG rule" --> VMDB
-```
+![Architecture Diagram](architecture-diagram.png)
 
 ---
 
