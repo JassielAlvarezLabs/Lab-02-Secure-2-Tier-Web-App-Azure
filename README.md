@@ -3,7 +3,7 @@
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=flat&logo=microsoftazure&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu_Server-E95420?style=flat&logo=ubuntu&logoColor=white)
 ![Focus](https://img.shields.io/badge/Focus-Cloud_Network_Security-2ea44f?style=flat)
-![Level](https://img.shields.io/badge/Level-Beginner-blue?style=flat)
+
 
 This lab shows how to put a **database server out of reach of the internet** in Azure while still letting a **web server** talk to it.
 
