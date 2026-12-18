@@ -13,7 +13,7 @@
 ---
 ## Video Walkthrough
 
-[![Watch on Loom](https://img.shields.io/badge/Watch_the_walkthrough-Loom-625DF5?style=for-the-badge&logo=loom&logoColor=white)]([https://www.loom.com/share/d896c5b271354b079b0055cea890e787](https://www.loom.com/share/d96ea6622fed41c78dae7a37a866031c)) <-- Click Here!
+[![Watch on Loom](https://img.shields.io/badge/Watch_the_walkthrough-Loom-625DF5?style=for-the-badge&logo=loom&logoColor=white)](https://www.loom.com/share/d96ea6622fed41c78dae7a37a866031c) <-- Click Here!
 
 ## Architecture Diagram
 
