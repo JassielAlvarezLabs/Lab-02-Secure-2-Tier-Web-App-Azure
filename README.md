@@ -133,7 +133,6 @@ icacls key-lab02.pem /remove "BUILTIN\Users" "Authenticated Users"
 1. Removed the inherited permissions.
 2. Gave only my account read and write access.
 3. Checked the permissions.
-4. Removed leftover groups (only needed if step 3 still showed them).
 
 After this, SSH connected.
 
