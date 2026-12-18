@@ -14,7 +14,7 @@
 
 ## Architecture Diagram
 
-![Architecture Diagram](architecture-diagram.png)
+![Architecture Diagram](architecture-diagramv2.png)
 
 ---
 
